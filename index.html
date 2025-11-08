@@ -1,0 +1,100 @@
+<html>
+<head>
+    <title>0/1 Knapsack Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="main">
+            <h1>0/1 Knapsack Problem Visualizer</h1>
+            <p class="lead">Interactive visualization of the dynamic programming solution</p>
+
+            <!-- About Section -->
+            <div class="about-section">
+                <h2>About 0/1 Knapsack Problem</h2>
+                <div class="about-content">
+                    <p>
+                        The 0/1 Knapsack Problem is a classic optimization problem in computer science where 
+                        given a set of items, each with a weight and a value, the goal is to determine the 
+                        most valuable combination of items that can fit into a knapsack of fixed capacity.
+                    </p>
+                    <p>
+                        The "0/1" signifies that each item can either be taken (1) or left (0) - no fractional 
+                        items are allowed. This problem is solved using Dynamic Programming with the 
+                        Merge and Purge approach.
+                    </p>
+                    <p>
+                        <strong>Merge:</strong> Combine previous solutions with new solutions by adding the current item<br>
+                        <strong>Purge:</strong> Remove dominated solutions that have worse value with same or more weight
+                    </p>
+                </div>
+            </div>
+
+            <!-- Input Section -->
+            <div class="input-section">
+                <h2>Enter Problem</h2>
+                <div class="input-group">
+                    <label for="weights">Weights (comma separated):</label>
+                    <input type="text" id="weights" placeholder="e.g., 2, 3, 4, 5" value="2, 3, 4, 5">
+                </div>
+                <div class="input-group">
+                    <label for="values">Values (comma separated):</label>
+                    <input type="text" id="values" placeholder="e.g., 3, 4, 5, 6" value="3, 4, 5, 6">
+                </div>
+                <div class="input-group">
+                    <label for="capacity">Knapsack Capacity:</label>
+                    <input type="number" id="capacity" placeholder="e.g., 5" value="5" min="1">
+                </div>
+                <button id="solve-btn">Solve Problem</button>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section">
+                <h2>Solution</h2>
+                <div id="solution" class="solution">
+
+                    <div class="result-item">
+                        <span class="label">Maximum Value:</span>
+                        <span id="max-value" class="value">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Selected Items:</span>
+                        <span id="selected-items" class="value">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Total Weight:</span>
+                        <span id="total-weight" class="value">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visualization Container -->
+            <div class="visualization-container">
+                <!-- Step-by-Step Solution -->
+                <div class="visualization-section">
+                    <h2>Step-by-Step Solution</h2>
+                    <div class="controls">
+                        <button id="prev-btn">Previous</button>
+                        <button id="next-btn">Next</button>
+                        <button id="reset-btn">Reset</button>
+                        <span id="step-info">Step: 0/0</span>
+                    </div>
+                    <div id="step-visualization" class="step-visualization">
+                        <p class="instruction">Click "Solve" to start visualization</p>
+                    </div>
+                </div>
+
+                <!-- DP Table -->
+                <div class="dp-table-section">
+                    <h2>Solution Sets</h2>
+                    <div id="dp-table-container" class="dp-table-container">
+                        <p class="instruction">Click "Solve" to generate sets</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
